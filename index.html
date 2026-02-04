@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIXED-BANGBOO - Mix Your Bangboo!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 MIXED-BANGBOO 🤖</h1>
+            <p class="subtitle">Mix and Generate Unique Bangboos!</p>
+        </header>
+
+        <main>
+            <div class="game-section">
+                <div class="selection-area">
+                    <h2>Select Bangboo Types to Mix</h2>
+                    <div class="bangboo-types">
+                        <div class="type-card" data-type="combat">
+                            <div class="type-icon">⚔️</div>
+                            <h3>Combat</h3>
+                            <p>Specialized in battle</p>
+                        </div>
+                        <div class="type-card" data-type="support">
+                            <div class="type-icon">💚</div>
+                            <h3>Support</h3>
+                            <p>Helps the team</p>
+                        </div>
+                        <div class="type-card" data-type="tech">
+                            <div class="type-icon">🔧</div>
+                            <h3>Tech</h3>
+                            <p>Technical expert</p>
+                        </div>
+                        <div class="type-card" data-type="speed">
+                            <div class="type-icon">⚡</div>
+                            <h3>Speed</h3>
+                            <p>Fast and agile</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mixing-area">
+                    <h2>Mixing Slot</h2>
+                    <div id="mixingSlot" class="mixing-slot">
+                        <p>Select types above to add to mix</p>
+                        <div id="selectedTypes" class="selected-types"></div>
+                    </div>
+                    <button id="mixButton" class="btn-mix" disabled>🎲 Mix Bangboo!</button>
+                    <button id="clearButton" class="btn-clear">🗑️ Clear</button>
+                </div>
+
+                <div class="result-area">
+                    <h2>Your Mixed Bangboo</h2>
+                    <div id="resultDisplay" class="result-display">
+                        <p class="placeholder">Mix your first Bangboo to see the result!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collection-section">
+                <h2>Your Collection</h2>
+                <div id="collectionGrid" class="collection-grid">
+                    <p class="placeholder">Your collected Bangboos will appear here</p>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <h3>Stats</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Mixed:</span>
+                        <span id="totalMixed" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Unique Types:</span>
+                        <span id="uniqueTypes" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>MIXED-BANGBOO - Generate material, code writing and debugging optimization</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
