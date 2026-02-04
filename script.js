@@ -222,24 +222,33 @@ function displayBangboo(bangboo) {
                     <div class="stat-bar-fill" style="width: ${bangboo.stats.support}%"></div>
                 </div>
             </div>
-            <button class="btn-save" onclick="saveBangboo(${bangboo.id})">💾 Save to Collection</button>
+            <button class="btn-save" data-bangboo-id="${bangboo.id}">💾 Save to Collection</button>
         </div>
     `;
     
     // Store temporarily for save function
     window.currentBangboo = bangboo;
+    
+    // Add event listener for save button
+    setTimeout(() => {
+        const saveBtn = resultDisplay.querySelector('.btn-save');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', function() {
+                saveBangboo(bangboo.id, this);
+            });
+        }
+    }, 0);
 }
 
-function saveBangboo(id) {
+function saveBangboo(id, btnElement) {
     if (window.currentBangboo && window.currentBangboo.id === id) {
         collection.push(window.currentBangboo);
         saveCollection();
         updateCollection();
         
         // Show feedback
-        const btn = event.target;
-        btn.textContent = '✅ Saved!';
-        btn.disabled = true;
+        btnElement.textContent = '✅ Saved!';
+        btnElement.disabled = true;
     }
 }
 
